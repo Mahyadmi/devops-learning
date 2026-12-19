@@ -1,0 +1,241 @@
+{
+  "title": "DevOps Learning",
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "DevOps, Git and the command line"
+    },
+    {
+      "week": 2,
+      "theme": "Docker and Compose"
+    },
+    {
+      "week": 3,
+      "theme": "CI/CD with GitHub Actions and Jenkins"
+    },
+    {
+      "week": 4,
+      "theme": "Kubernetes"
+    },
+    {
+      "week": 5,
+      "theme": "Terraform and GitOps"
+    },
+    {
+      "week": 6,
+      "theme": "Reliability and platform engineering"
+    }
+  ],
+  "lessons": [
+    {
+      "day": 1,
+      "week": 1,
+      "slug": "day-01-devops-and-the-path-to-production",
+      "title": "DevOps and the path to production",
+      "published": true
+    },
+    {
+      "day": 2,
+      "week": 1,
+      "slug": "day-02-git-branches-and-pull-requests",
+      "title": "Git branches and pull requests",
+      "published": true
+    },
+    {
+      "day": 3,
+      "week": 1,
+      "slug": "day-03-shell-scripts-and-exit-codes",
+      "title": "Shell scripts and exit codes",
+      "published": true
+    },
+    {
+      "day": 4,
+      "week": 1,
+      "slug": "day-04-processes-and-environment-variables",
+      "title": "Processes and environment variables",
+      "published": true
+    },
+    {
+      "day": 5,
+      "week": 1,
+      "slug": "day-05-http-checks-and-troubleshooting",
+      "title": "HTTP checks and troubleshooting",
+      "published": true
+    },
+    {
+      "day": 6,
+      "week": 2,
+      "slug": "day-06-docker-images-and-containers",
+      "title": "Docker images and containers",
+      "published": true
+    },
+    {
+      "day": 7,
+      "week": 2,
+      "slug": "day-07-dockerfiles-and-build-cache",
+      "title": "Dockerfiles and build cache",
+      "published": true
+    },
+    {
+      "day": 8,
+      "week": 2,
+      "slug": "day-08-docker-networking-and-port-publishing",
+      "title": "Docker networking and port publishing",
+      "published": true
+    },
+    {
+      "day": 9,
+      "week": 2,
+      "slug": "day-09-volumes-and-persistent-data",
+      "title": "Volumes and persistent data",
+      "published": true
+    },
+    {
+      "day": 10,
+      "week": 2,
+      "slug": "day-10-docker-compose-and-service-discovery",
+      "title": "Docker Compose and service discovery",
+      "published": true
+    },
+    {
+      "day": 11,
+      "week": 3,
+      "slug": "day-11-continuous-integration-with-github-actions",
+      "title": "Continuous integration with GitHub Actions",
+      "published": true
+    },
+    {
+      "day": 12,
+      "week": 3,
+      "slug": "day-12-test-matrices-and-build-artefacts",
+      "title": "Test matrices and build artefacts",
+      "published": true
+    },
+    {
+      "day": 13,
+      "week": 3,
+      "slug": "day-13-jenkins-pipelines-as-code",
+      "title": "Jenkins pipelines as code",
+      "published": true
+    },
+    {
+      "day": 14,
+      "week": 3,
+      "slug": "day-14-image-registries-tags-and-digests",
+      "title": "Image registries, tags and digests",
+      "published": true
+    },
+    {
+      "day": 15,
+      "week": 3,
+      "slug": "day-15-continuous-delivery-and-deployment-gates",
+      "title": "Continuous delivery and deployment gates",
+      "published": true
+    },
+    {
+      "day": 16,
+      "week": 4,
+      "slug": "day-16-kubernetes-pods-and-deployments",
+      "title": "Kubernetes Pods and Deployments",
+      "published": true
+    },
+    {
+      "day": 17,
+      "week": 4,
+      "slug": "day-17-kubernetes-services-and-selectors",
+      "title": "Kubernetes Services and selectors",
+      "published": true
+    },
+    {
+      "day": 18,
+      "week": 4,
+      "slug": "day-18-configmaps-and-application-settings",
+      "title": "ConfigMaps and application settings",
+      "published": true
+    },
+    {
+      "day": 19,
+      "week": 4,
+      "slug": "day-19-startup-readiness-and-liveness-probes",
+      "title": "Startup, readiness and liveness probes",
+      "published": true
+    },
+    {
+      "day": 20,
+      "week": 4,
+      "slug": "day-20-resource-requests-limits-and-scheduling",
+      "title": "Resource requests, limits and scheduling",
+      "published": true
+    },
+    {
+      "day": 21,
+      "week": 5,
+      "slug": "day-21-terraform-and-the-plan-workflow",
+      "title": "Terraform and the plan workflow",
+      "published": true
+    },
+    {
+      "day": 22,
+      "week": 5,
+      "slug": "day-22-terraform-variables-and-outputs",
+      "title": "Terraform variables and outputs",
+      "published": true
+    },
+    {
+      "day": 23,
+      "week": 5,
+      "slug": "day-23-terraform-state-locking-and-drift",
+      "title": "Terraform state, locking and drift",
+      "published": true
+    },
+    {
+      "day": 24,
+      "week": 5,
+      "slug": "day-24-reusable-terraform-modules",
+      "title": "Reusable Terraform modules",
+      "published": true
+    },
+    {
+      "day": 25,
+      "week": 5,
+      "slug": "day-25-gitops-and-reconciliation",
+      "title": "GitOps and reconciliation",
+      "published": true
+    },
+    {
+      "day": 26,
+      "week": 6,
+      "slug": "day-26-prometheus-metrics-and-useful-alerts",
+      "title": "Prometheus metrics and useful alerts",
+      "published": true
+    },
+    {
+      "day": 27,
+      "week": 6,
+      "slug": "day-27-service-objectives-and-error-budgets",
+      "title": "Service objectives and error budgets",
+      "published": true
+    },
+    {
+      "day": 28,
+      "week": 6,
+      "slug": "day-28-incident-response-and-learning-reviews",
+      "title": "Incident response and learning reviews",
+      "published": true
+    },
+    {
+      "day": 29,
+      "week": 6,
+      "slug": "day-29-platform-engineering-and-self-service",
+      "title": "Platform engineering and self-service",
+      "published": true
+    },
+    {
+      "day": 30,
+      "week": 6,
+      "slug": "day-30-final-project-and-platform-engineering-interviews",
+      "title": "Final project and platform engineering interviews",
+      "published": true
+    }
+  ]
+}

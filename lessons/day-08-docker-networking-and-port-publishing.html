@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 8: Docker networking and port publishing · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-08-docker-networking-and-port-publishing">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 8</p>
+      <h1>Docker networking and port publishing</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Docker</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A process listens inside its container. Publishing a port maps an address on the host to that internal listener. The two port numbers can differ.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Open localhost → Reach host port 9000 → Forward to port 8000 → Return HTTP response">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Open localhost</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Reach host port 9000</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Forward to port 8000</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Return HTTP response</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>docker run --rm -p 127.0.0.1:9000:8000 status:v1
+# Second terminal
+curl http://127.0.0.1:9000/health</code></pre><p>The Dockerfile sets HOST to 0.0.0.0 so the programme listens on container interfaces. The host mapping limits the published port to local clients. EXPOSE documents a port but does not publish it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A local demo port is busy.</strong> Change the host side of the mapping and update the browser URL.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A server listening only on the container’s loopback cannot receive traffic forwarded to its network interface.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Host port</dt><dd>Port used by the client on the host machine.</dd><dt>Container port</dt><dd>Port used by the service inside its network namespace.</dd><dt>Loopback</dt><dd>Local address reachable from the same network namespace.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you investigate a published port that times out?</h3><blockquote>I’d check the mapping and then confirm the application listens on the expected container interface and port.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Can two containers listen on the same port?</dt><dd>Yes, in separate network namespaces. Give each a distinct host binding when exposing both locally.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which port does the host browser use?</p><button class="opt">8000</button><button class="opt">80</button><button class="opt" data-right>9000</button><div class="why">The left port in the mapping is the host endpoint.</div></div>
+<div class="q"><p>2. Which mapping keeps internal port 8000?</p><button class="opt">9001:9001</button><button class="opt" data-right>9001:8000</button><button class="opt">8000:9001</button><div class="why">The container port comes last.</div></div>
+<div class="q"><p>3. Which term fits this description? Port used by the client on the host machine.</p><button class="opt">Container port</button><button class="opt" data-right>Host port</button><button class="opt">Loopback</button><div class="why">Host port — Port used by the client on the host machine.</div></div>
+<div class="q"><p>4. Which term fits this description? Port used by the service inside its network namespace.</p><button class="opt" data-right>Container port</button><button class="opt">Loopback</button><button class="opt">Host port</button><div class="why">Container port — Port used by the service inside its network namespace.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Write a second mapping for a second copy on host port 9001. Predict which internal setting stays the same. Test both locally if Docker is available.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Use 127.0.0.1:9001:8000. Both containers can listen on 8000 in separate namespaces.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.docker.com/engine/network/port-publishing/">docs.docker.com – Docker networking and port publishing</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-07-dockerfiles-and-build-cache.html">← Day 7: Dockerfiles and build cache</a>
+      <a href="day-09-volumes-and-persistent-data.html">Day 9: Volumes and persistent data →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

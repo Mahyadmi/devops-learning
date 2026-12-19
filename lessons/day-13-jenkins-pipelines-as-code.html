@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 13: Jenkins pipelines as code · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-13-jenkins-pipelines-as-code">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 13</p>
+      <h1>Jenkins pipelines as code</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">CI/CD</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A Jenkinsfile keeps build instructions beside the application. A Jenkins agent supplies the workspace and tools while stages organise the result for reviewers.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Load Jenkinsfile → Allocate agent → Run test stage → Report outcome">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Load Jenkinsfile</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Allocate agent</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Run test stage</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Report outcome</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>pipeline {
+  agent any
+  stages {
+    stage(&#x27;Test&#x27;) {
+      steps { sh &#x27;cd lab &amp;&amp; python3 -m unittest -v&#x27; }
+    }
+  }
+}</code></pre><p>This example assumes a Unix-like agent with Python and the repository checked out. If the agent pool includes Windows nodes, use an appropriate label or provide a matching command. A failing shell step normally fails its stage.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>The same job works on one agent only.</strong> Compare tools and labels and select an agent with the right environment.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>An agent chosen by any may lack your required tools.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Agent</dt><dd>Execution environment allocated to pipeline work.</dd><dt>Stage</dt><dd>Named group of related steps.</dd><dt>Jenkinsfile</dt><dd>Versioned file containing a Jenkins pipeline.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Why keep a pipeline in source control?</h3><blockquote>The team can review build changes with the code and see which pipeline produced a release.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How do you investigate an intermittent agent failure?</dt><dd>Record the agent, tool versions and failing stage, then compare a passing run of the same commit.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which step expects a Unix-like shell?</p><button class="opt">stage</button><button class="opt">pipeline</button><button class="opt" data-right>sh</button><div class="why">The sh step executes a shell script.</div></div>
+<div class="q"><p>2. What should select a compatible Jenkins worker?</p><button class="opt">An image tag alone</button><button class="opt" data-right>An agent label</button><button class="opt">A pull request title</button><div class="why">Agent labels can describe available tools.</div></div>
+<div class="q"><p>3. Which term fits this description? Execution environment allocated to pipeline work.</p><button class="opt">Jenkinsfile</button><button class="opt" data-right>Agent</button><button class="opt">Stage</button><div class="why">Agent — Execution environment allocated to pipeline work.</div></div>
+<div class="q"><p>4. Which term fits this description? Named group of related steps.</p><button class="opt">Agent</button><button class="opt" data-right>Stage</button><button class="opt">Jenkinsfile</button><div class="why">Stage — Named group of related steps.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Map the example to a GitHub Actions job. Identify where you would select a machine and where the test command belongs. Add a second stage on paper that runs only after success.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>The agent corresponds to runner choice. The shell step maps to run. A later Package stage can follow successful tests.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/">www.jenkins.io – Jenkins pipelines as code</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-12-test-matrices-and-build-artefacts.html">← Day 12: Test matrices and build artefacts</a>
+      <a href="day-14-image-registries-tags-and-digests.html">Day 14: Image registries, tags and digests →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

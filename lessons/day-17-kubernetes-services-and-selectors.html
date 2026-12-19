@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 17: Kubernetes Services and selectors · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-17-kubernetes-services-and-selectors">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 17</p>
+      <h1>Kubernetes Services and selectors</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Kubernetes</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A Service provides a stable endpoint for a changing set of Pods. Labels determine which Pods match a selector. Readiness normally determines which matched endpoints receive traffic.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Resolve Service → Find matching Pods → Use ready endpoints → Connect to listener">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Resolve Service</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Find matching Pods</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Use ready endpoints</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Connect to listener</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>selector:
+  app: status
+ports:
+  - port: 80
+    targetPort: 8000</code></pre><p>Clients call the Service on port 80. The Service routes to port 8000 on matching ready Pods. If the endpoint list is empty, compare selector keys and values with the Pod template and check readiness in the same namespace.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A Service has no ready endpoints.</strong> Check its namespace, selector and Pod readiness.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A matching Deployment name does not guarantee matching Pod labels.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Label</dt><dd>Key and value attached to an object.</dd><dt>Selector</dt><dd>Rule used to choose matching objects.</dd><dt>Target port</dt><dd>Port that receives forwarded traffic on each selected Pod.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Why avoid hard-coded Pod IPs?</h3><blockquote>Replacement Pods can receive new addresses. A Service gives clients a stable name.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How could a ready endpoint still fail?</dt><dd>The target port may point to a port where nothing listens.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which port does the application listen on?</p><button class="opt">443</button><button class="opt" data-right>8000</button><button class="opt">80</button><div class="why">The Service forwards to targetPort.</div></div>
+<div class="q"><p>2. What if no Pod matches the selector?</p><button class="opt">A new Pod is created</button><button class="opt">All Pods receive traffic</button><button class="opt" data-right>No selected backends</button><div class="why">The Service selects existing matching Pods.</div></div>
+<div class="q"><p>3. Which term fits this description? Key and value attached to an object.</p><button class="opt" data-right>Label</button><button class="opt">Selector</button><button class="opt">Target port</button><div class="why">Label — Key and value attached to an object.</div></div>
+<div class="q"><p>4. Which term fits this description? Rule used to choose matching objects.</p><button class="opt" data-right>Selector</button><button class="opt">Target port</button><button class="opt">Label</button><div class="why">Selector — Rule used to choose matching objects.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Consider three Pods in the same namespace. A is ready with app=status, B is unready with app=status and C is ready with app=admin. List normal traffic targets.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Only A receives normal traffic. B must become ready and C fails the selector.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://kubernetes.io/docs/concepts/services-networking/service/">kubernetes.io – Kubernetes Services and selectors</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-16-kubernetes-pods-and-deployments.html">← Day 16: Kubernetes Pods and Deployments</a>
+      <a href="day-18-configmaps-and-application-settings.html">Day 18: ConfigMaps and application settings →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 22: Terraform variables and outputs · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-22-terraform-variables-and-outputs">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 22</p>
+      <h1>Terraform variables and outputs</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">IaC</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Input variables let callers supply values without editing a module. Outputs make selected results available for display or for another module to consume.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Supply a value → Check constraints → Use the input → Export the result">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Supply a value</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Check constraints</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Use the input</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Export the result</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>terraform plan -var=&#x27;replicas=3&#x27;
+terraform plan -var=&#x27;replicas=0&#x27;</code></pre><p>In lab/terraform the variable accepts whole numbers from one through five. The first command proposes three replicas in the practice record. The second should fail before any change. A number type alone would also accept fractions.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A caller requests fractional replicas.</strong> Enforce an integer constraint and include a useful validation message.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Treating an output as private can expose data to readers of plans or state.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Variable</dt><dd>Named input with an optional default.</dd><dt>Validation</dt><dd>A condition that rejects unsuitable input.</dd><dt>Output</dt><dd>Named result exported by a configuration.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Where should validation live?</h3><blockquote>I’d keep shared constraints at the module boundary so every caller receives the same guidance.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why document defaults?</dt><dd>Callers need to predict the result when they omit an input.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which input satisfies the lab rule?</p><button class="opt">2.5</button><button class="opt">0</button><button class="opt" data-right>4</button><div class="why">The accepted values are integers from one to five.</div></div>
+<div class="q"><p>2. Is 5 allowed in the sample?</p><button class="opt" data-right>Yes</button><button class="opt">No</button><button class="opt">Only in production</button><div class="why">The upper bound is inclusive.</div></div>
+<div class="q"><p>3. Which term fits this description? Named input with an optional default.</p><button class="opt">Validation</button><button class="opt">Output</button><button class="opt" data-right>Variable</button><div class="why">Variable — Named input with an optional default.</div></div>
+<div class="q"><p>4. Which term fits this description? A condition that rejects unsuitable input.</p><button class="opt">Output</button><button class="opt">Variable</button><button class="opt" data-right>Validation</button><div class="why">Validation — A condition that rejects unsuitable input.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Test the rule on -1, 1, 2.5, 5 and 6. Write a clearer error message for someone requesting six.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Only 1 and 5 pass. Explain that this practice service supports one to five whole replicas.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://developer.hashicorp.com/terraform/language/values/variables">developer.hashicorp.com – Terraform variables and outputs</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-21-terraform-and-the-plan-workflow.html">← Day 21: Terraform and the plan workflow</a>
+      <a href="day-23-terraform-state-locking-and-drift.html">Day 23: Terraform state, locking and drift →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

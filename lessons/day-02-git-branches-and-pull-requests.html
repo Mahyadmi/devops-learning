@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 2: Git branches and pull requests · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-02-git-branches-and-pull-requests">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 2</p>
+      <h1>Git branches and pull requests</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Foundations</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A branch gives a change its own history while the team reviews it. Compare the proposed change against the point where the branch and main last shared history.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Create branch → Edit and stage → Inspect the diff → Request review">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Create branch</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Edit and stage</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Inspect the diff</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Request review</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>git switch -c status-copy
+git add lab/app.py
+git diff --staged
+git status --short</code></pre><p>Imagine editing a response twice and staging only the first edit. The staged diff shows what a normal commit would include. A plain git diff shows the second edit relative to the staging area. Read both before requesting review.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A pull request includes unrelated edits.</strong> Inspect the branch diff and stage only the intended changes in a clean branch.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A clean unstaged diff can coexist with staged changes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Commit</dt><dd>A recorded snapshot with its history.</dd><dt>Staging area</dt><dd>Contents prepared for the next commit.</dd><dt>Pull request</dt><dd>A proposal to review and merge changes.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>What belongs in a useful pull request?</h3><blockquote>I’d describe the behaviour change, show how I tested it and flag any rollout risks.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How do you check a proposed branch against main?</dt><dd>Use git diff main...HEAD with an up-to-date local main to review changes since the common ancestor.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which command shows the next staged patch?</p><button class="opt">git branch</button><button class="opt">git log -1</button><button class="opt" data-right>git diff --staged</button><div class="why">The staged comparison uses the current commit as its baseline.</div></div>
+<div class="q"><p>2. Which command shows unstaged edits to tracked files?</p><button class="opt">git log</button><button class="opt" data-right>git diff</button><button class="opt">git branch</button><div class="why">The default comparison uses the index and working tree.</div></div>
+<div class="q"><p>3. Which term fits this description? A recorded snapshot with its history.</p><button class="opt">Staging area</button><button class="opt" data-right>Commit</button><button class="opt">Pull request</button><div class="why">Commit — A recorded snapshot with its history.</div></div>
+<div class="q"><p>4. Which term fits this description? Contents prepared for the next commit.</p><button class="opt">Pull request</button><button class="opt">Commit</button><button class="opt" data-right>Staging area</button><div class="why">Staging area — Contents prepared for the next commit.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>In a disposable local clone, edit the default message in lab/app.py. Stage it, edit it again and compare both diffs. Predict what a normal commit would contain.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>The first edit is staged. The second remains in the working tree until staged again.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://git-scm.com/docs/git-diff">git-scm.com – Git branches and pull requests</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-01-devops-and-the-path-to-production.html">← Day 1: DevOps and the path to production</a>
+      <a href="day-03-shell-scripts-and-exit-codes.html">Day 3: Shell scripts and exit codes →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

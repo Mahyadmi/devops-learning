@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 25: GitOps and reconciliation · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-25-gitops-and-reconciliation">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 25</p>
+      <h1>GitOps and reconciliation</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">IaC</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>GitOps stores desired state in version control. A controller retrieves that state and repeatedly checks whether the running environment matches it.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Merge change → Controller reads Git → Compare live state → Reconcile differences">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Merge change</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Controller reads Git</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Compare live state</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Reconcile differences</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>Git: replicas 2
+manual change: replicas 5
+controller: self-healing enabled
+next sync: replicas 2</code></pre><p>A live edit may vanish when automatic correction is enabled. For a lasting change update the reviewed configuration. If an autoscaler owns replica counts, configure ownership so the controller and autoscaler do not continually overwrite each other.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A manual fix disappears on sync.</strong> Check the controller’s source revision and make the approved correction there.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Two controllers managing the same field can create a loop of unnecessary changes.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Desired state</dt><dd>Reviewed target configuration.</dd><dt>Reconciliation</dt><dd>Repeated comparison and correction of live state.</dd><dt>Drift detection</dt><dd>Identifying differences between target and reality.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you roll back with GitOps?</h3><blockquote>I’d revert the desired configuration through review, then verify the reconciled revision and service behaviour.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How do you verify reconciliation?</dt><dd>Compare the observed revision with the intended commit and confirm the service actually works.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which change survives the example’s next sync?</p><button class="opt">A one-off live edit</button><button class="opt" data-right>A reviewed change to the desired count</button><button class="opt">A local uncommitted change</button><div class="why">The controller reads the configured source revision.</div></div>
+<div class="q"><p>2. Which setting can undo a manual live edit?</p><button class="opt">A branch name</button><button class="opt" data-right>Automatic reconciliation</button><button class="opt">A local text editor</button><div class="why">Reconciliation restores tracked desired state.</div></div>
+<div class="q"><p>3. Which term fits this description? Reviewed target configuration.</p><button class="opt" data-right>Desired state</button><button class="opt">Drift detection</button><button class="opt">Reconciliation</button><div class="why">Desired state — Reviewed target configuration.</div></div>
+<div class="q"><p>4. Which term fits this description? Repeated comparison and correction of live state.</p><button class="opt">Desired state</button><button class="opt" data-right>Reconciliation</button><button class="opt">Drift detection</button><div class="why">Reconciliation — Repeated comparison and correction of live state.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Draw two sync cycles after a manual scale to five. Then commit an approved count of four. Predict the next observed count and how to verify it.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>The first correction restores two. A later sync targets four. Compare the reconciled commit and ready replicas with the intended release.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://opengitops.dev/">opengitops.dev – GitOps and reconciliation</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-24-reusable-terraform-modules.html">← Day 24: Reusable Terraform modules</a>
+      <a href="day-26-prometheus-metrics-and-useful-alerts.html">Day 26: Prometheus metrics and useful alerts →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

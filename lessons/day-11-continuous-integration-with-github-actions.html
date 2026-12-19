@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 11: Continuous integration with GitHub Actions · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-11-continuous-integration-with-github-actions">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 11</p>
+      <h1>Continuous integration with GitHub Actions</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">CI/CD</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Continuous integration checks changes as they arrive. A GitHub Actions workflow maps repository events to jobs on runners. Each step in a job can use files left by earlier steps.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Open pull request → Allocate runner → Check out code → Run tests">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Open pull request</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Allocate runner</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Check out code</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Run tests</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd lab &amp;&amp; python3 -m unittest -v</code></pre><p>Checkout supplies the source files. The command switches into lab so test discovery sees test_app.py. Review the count of executed tests as well as the final status. A run that discovers nothing can exit successfully.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A workflow reports zero tests.</strong> Check its working directory and test file names before trusting the result.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A new shell step does not inherit a previous step’s change of directory.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Workflow</dt><dd>A YAML definition of automated work.</dd><dt>Runner</dt><dd>Machine that executes a job.</dd><dt>Step</dt><dd>One action or shell command within a job.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>What would you run on each pull request?</h3><blockquote>I’d start with fast unit tests and a repeatable build. I’d check the run actually discovers the expected suite.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why separate tests from a release job?</dt><dd>A failed test can stop the release before it needs any deployment access.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. What puts repository files on the runner?</p><button class="opt" data-right>Checkout action</button><button class="opt">A status badge</button><button class="opt">Workflow name</button><div class="why">Checkout populates the workspace before the tests run.</div></div>
+<div class="q"><p>2. Where does the lab test command run?</p><button class="opt">In assets</button><button class="opt">In the home directory</button><button class="opt" data-right>In lab</button><div class="why">The command changes directory before running tests.</div></div>
+<div class="q"><p>3. Which term fits this description? A YAML definition of automated work.</p><button class="opt">Runner</button><button class="opt" data-right>Workflow</button><button class="opt">Step</button><div class="why">Workflow — A YAML definition of automated work.</div></div>
+<div class="q"><p>4. Which term fits this description? Machine that executes a job.</p><button class="opt">Step</button><button class="opt">Workflow</button><button class="opt" data-right>Runner</button><div class="why">Runner — Machine that executes a job.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Read the lab workflow example. Sketch a pull request that changes the expected health response to wrong. Predict the failing step and reproduce it in a disposable copy.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>The test step fails because the expected response differs from ok. Restore the expectation and rerun all tests.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.github.com/en/actions/about-github-actions/understanding-github-actions">docs.github.com – Continuous integration with GitHub Actions</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-10-docker-compose-and-service-discovery.html">← Day 10: Docker Compose and service discovery</a>
+      <a href="day-12-test-matrices-and-build-artefacts.html">Day 12: Test matrices and build artefacts →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 24: Reusable Terraform modules · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-24-reusable-terraform-modules">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 24</p>
+      <h1>Reusable Terraform modules</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">IaC</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A module groups related resources behind named inputs and outputs. Good module boundaries let teams request a service without understanding every resource inside it.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Call module → Supply inputs → Configure resources → Read outputs">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Call module</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Supply inputs</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Configure resources</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Read outputs</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>module &quot;status&quot; {
+  source   = &quot;./modules/service&quot;
+  replicas = 2
+}
+output &quot;count&quot; {
+  value = module.status.count
+}</code></pre><p>Imagine moving the lab main.tf into modules/service. The caller can read count because the child exposes it. Internal resource addresses stay inside the child. Try this only in a fresh copy with no existing state to migrate.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Teams copy identical service definitions.</strong> Extract a module with explicit inputs and tested defaults.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Moving already managed resources into a module changes addresses and may require an explicit state migration.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Root module</dt><dd>The configuration in the directory where Terraform runs.</dd><dt>Child module</dt><dd>Configuration called by another module.</dd><dt>Module source</dt><dd>Location from which Terraform loads a module.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>What makes a module easy to adopt?</h3><blockquote>A small example, predictable defaults and documented outputs help callers use it without reading every resource.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How would you release a breaking module change?</dt><dd>Document the migration and test an upgrade in a disposable environment before wider adoption.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. How does the parent read the child output?</p><button class="opt">var.status.count</button><button class="opt">status.output</button><button class="opt" data-right>module.status.count</button><div class="why">The expression names the module call and its exported output.</div></div>
+<div class="q"><p>2. Where are reusable module results declared?</p><button class="opt">In an image tag</button><button class="opt" data-right>In child outputs</button><button class="opt">In the console history</button><div class="why">The parent reads exported child outputs.</div></div>
+<div class="q"><p>3. Which term fits this description? The configuration in the directory where Terraform runs.</p><button class="opt">Module source</button><button class="opt" data-right>Root module</button><button class="opt">Child module</button><div class="why">Root module — The configuration in the directory where Terraform runs.</div></div>
+<div class="q"><p>4. Which term fits this description? Configuration called by another module.</p><button class="opt" data-right>Child module</button><button class="opt">Root module</button><button class="opt">Module source</button><div class="why">Child module — Configuration called by another module.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Sketch two calls named preview and live using the same source. Give them one and four replicas. Write the references for both counts.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Use module.preview.count and module.live.count. Keep the shared validation in the child module.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://developer.hashicorp.com/terraform/language/modules">developer.hashicorp.com – Reusable Terraform modules</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-23-terraform-state-locking-and-drift.html">← Day 23: Terraform state, locking and drift</a>
+      <a href="day-25-gitops-and-reconciliation.html">Day 25: GitOps and reconciliation →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

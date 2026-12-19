@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 9: Volumes and persistent data · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-09-volumes-and-persistent-data">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 2 · Day 9</p>
+      <h1>Volumes and persistent data</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Docker</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A container’s writable layer disappears when the container is removed. A named volume stores data independently and can be mounted into a replacement.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Create volume → Write a file → Replace container → Read the same file">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Create volume</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Write a file</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Replace container</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Read the same file</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>docker volume create devops_notes
+docker run --rm -v devops_notes:/data alpine sh -c &#x27;echo v1 &gt; /data/release&#x27;
+docker run --rm -v devops_notes:/data alpine cat /data/release</code></pre><p>Use a fresh volume name for this exercise. The first container writes a file and exits. The next container reads the same volume. A file written to /tmp instead would belong to the first container’s writable layer.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A replacement service sees an empty directory.</strong> Compare the volume name and mount point with the previous run.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A volume can preserve accidental edits too. It cannot replace an independent backup.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Volume</dt><dd>Docker-managed storage with its own lifecycle.</dd><dt>Mount point</dt><dd>Path where storage appears inside a container.</dd><dt>Bind mount</dt><dd>A host file or directory mapped into a container.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How do you prove persistence?</h3><blockquote>I’d write a test file, replace the container and read it from the same volume.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What happens if you mount over existing files?</dt><dd>The mounted directory hides the underlying contents at that path while it is attached.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which path persists in this example?</p><button class="opt" data-right>/data/release</button><button class="opt">/tmp/release</button><button class="opt">/root/release</button><div class="why">Only /data is backed by the named volume.</div></div>
+<div class="q"><p>2. Can a different container read the same volume?</p><button class="opt">Only with the same container ID</button><button class="opt">Only after rebuilding</button><button class="opt" data-right>Yes, when mounted with access</button><div class="why">Volume lifetime is separate from container lifetime.</div></div>
+<div class="q"><p>3. Which term fits this description? Docker-managed storage with its own lifecycle.</p><button class="opt" data-right>Volume</button><button class="opt">Bind mount</button><button class="opt">Mount point</button><div class="why">Volume — Docker-managed storage with its own lifecycle.</div></div>
+<div class="q"><p>4. Which term fits this description? Path where storage appears inside a container.</p><button class="opt" data-right>Mount point</button><button class="opt">Volume</button><button class="opt">Bind mount</button><div class="why">Mount point — Path where storage appears inside a container.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Predict what the reader prints. Change the second mount point to /notes and update the read command. Explain what happens if you use a different empty volume.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Read /notes/release to see v1. A different empty volume has no release file. Keep the practice volume separate from real data.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.docker.com/engine/storage/volumes/">docs.docker.com – Volumes and persistent data</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-08-docker-networking-and-port-publishing.html">← Day 8: Docker networking and port publishing</a>
+      <a href="day-10-docker-compose-and-service-discovery.html">Day 10: Docker Compose and service discovery →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

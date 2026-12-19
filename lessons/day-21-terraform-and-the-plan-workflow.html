@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 21: Terraform and the plan workflow · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-21-terraform-and-the-plan-workflow">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 21</p>
+      <h1>Terraform and the plan workflow</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">IaC</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>Terraform compares declared infrastructure with its state and provider observations. A plan previews proposed changes so you can review their effect before applying them.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Write configuration → Initialise directory → Review plan → Apply approved plan">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Write configuration</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Initialise directory</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Review plan</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Apply approved plan</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>terraform init
+terraform validate
+terraform plan -out=practice.tfplan
+terraform show practice.tfplan</code></pre><p>Use only the supplied lab/terraform directory for this exercise. Its built-in terraform_data resource records a value without creating a cloud service. Validation checks configuration structure. The plan shows what Terraform expects to change.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A plan unexpectedly replaces a resource.</strong> Inspect the changed field and assess data retention before approval.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A valid configuration can still propose unwanted removals.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Configuration</dt><dd>Files describing desired infrastructure.</dd><dt>Plan</dt><dd>Proposed operations for a configuration.</dd><dt>Apply</dt><dd>Execution of approved changes.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>Why review a plan after validation?</h3><blockquote>Validation checks the configuration. The plan reveals the proposed effect on existing resources.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What should you do with a stale plan?</dt><dd>Generate and review a fresh plan against the intended configuration and current state.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which command previews resource changes?</p><button class="opt" data-right>terraform plan</button><button class="opt">terraform fmt</button><button class="opt">terraform init</button><div class="why">The plan describes intended operations before execution.</div></div>
+<div class="q"><p>2. What does terraform validate check?</p><button class="opt">Live customer traffic</button><button class="opt">Release approval</button><button class="opt" data-right>Configuration validity</button><div class="why">Validation checks syntax and internal consistency.</div></div>
+<div class="q"><p>3. Which term fits this description? Files describing desired infrastructure.</p><button class="opt">Plan</button><button class="opt" data-right>Configuration</button><button class="opt">Apply</button><div class="why">Configuration — Files describing desired infrastructure.</div></div>
+<div class="q"><p>4. Which term fits this description? Proposed operations for a configuration.</p><button class="opt" data-right>Plan</button><button class="opt">Apply</button><button class="opt">Configuration</button><div class="why">Plan — Proposed operations for a configuration.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Read main.tf and predict the first plan with empty state. If you have Terraform 1.5 or later run the example in a fresh practice directory. Identify the proposed resource.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Expect one terraform_data resource to be added. No provider account is needed. The plan alone leaves it unapplied.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://developer.hashicorp.com/terraform/intro/core-workflow">developer.hashicorp.com – Terraform and the plan workflow</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-20-resource-requests-limits-and-scheduling.html">← Day 20: Resource requests, limits and scheduling</a>
+      <a href="day-22-terraform-variables-and-outputs.html">Day 22: Terraform variables and outputs →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

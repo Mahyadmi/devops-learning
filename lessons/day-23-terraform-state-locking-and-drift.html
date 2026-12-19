@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 23: Terraform state, locking and drift · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-23-terraform-state-locking-and-drift">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 5 · Day 23</p>
+      <h1>Terraform state, locking and drift</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">IaC</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>State connects resource addresses in configuration to managed objects. A supporting backend can lock state during writes to prevent two processes from updating it at once.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Read state → Refresh observations → Compare with files → Review differences">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Read state</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Refresh observations</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Compare with files</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Review differences</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>configuration: replicas 2
+last state:    replicas 2
+live service: replicas 4
+proposed:     4 → 2</code></pre><p>An operator increased capacity during an incident. An ordinary plan may propose returning to two. Check current load and the incident record before deciding which value is correct. A lock protects state writers but cannot stop changes made in a provider console.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>A deployment cannot acquire a lock.</strong> Identify the active job and wait for it to finish before retrying.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Forcing a lock open while a job is active risks conflicting updates.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>State</dt><dd>Stored mapping and attributes of managed infrastructure.</dd><dt>Lock</dt><dd>Mechanism to exclude competing state writers.</dd><dt>Drift</dt><dd>Difference between declared and actual infrastructure.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you address unexplained drift?</h3><blockquote>I’d compare the plan with recent operational changes and agree the correct target with the service owner.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why protect state access?</dt><dd>State may contain operational details and sensitive resource values.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. What best explains the proposed reduction?</p><button class="opt">A changed file name</button><button class="opt" data-right>Manual scaling outside Terraform</button><button class="opt">An extra output</button><div class="why">The live count exceeds the declared value.</div></div>
+<div class="q"><p>2. What can still happen during a state lock?</p><button class="opt">Automatic approval</button><button class="opt" data-right>A manual provider change</button><button class="opt">A second lock holder on the same state</button><div class="why">A backend lock coordinates state writers.</div></div>
+<div class="q"><p>3. Which term fits this description? Stored mapping and attributes of managed infrastructure.</p><button class="opt">Lock</button><button class="opt" data-right>State</button><button class="opt">Drift</button><div class="why">State — Stored mapping and attributes of managed infrastructure.</div></div>
+<div class="q"><p>4. Which term fits this description? Mechanism to exclude competing state writers.</p><button class="opt">Drift</button><button class="opt" data-right>Lock</button><button class="opt">State</button><div class="why">Lock — Mechanism to exclude competing state writers.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Two pipelines target one state. Sketch what happens if both start while the first holds a lock. Then add the manual scaling change and decide when to replan.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>The second must wait or fail, depending on settings. After the active run completes, get a fresh plan and review the live capacity change.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://developer.hashicorp.com/terraform/language/state/locking">developer.hashicorp.com – Terraform state, locking and drift</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-22-terraform-variables-and-outputs.html">← Day 22: Terraform variables and outputs</a>
+      <a href="day-24-reusable-terraform-modules.html">Day 24: Reusable Terraform modules →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

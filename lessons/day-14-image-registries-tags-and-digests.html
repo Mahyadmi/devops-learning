@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 14: Image registries, tags and digests · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-14-image-registries-tags-and-digests">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 3 · Day 14</p>
+      <h1>Image registries, tags and digests</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">CI/CD</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A registry stores images for distribution. Promote the tested image across environments by recording its digest. A tag can be reassigned during a later build.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Build once → Publish image → Record digest → Deploy same reference">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Build once</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Publish image</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Record digest</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Deploy same reference</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>09:00 status:stable → digest A
+09:15 staging tests A
+09:30 status:stable → digest B
+10:00 production pulls stable</code></pre><p>The release team approved A, but a fresh pull of the moved tag could deliver B. Store the full registry reference with its digest and source commit in a release record. The letters here abbreviate real digest values.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Two environments report the same tag but behave differently.</strong> Compare actual digests and runtime configuration.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Rebuilding the same commit can pick up changed base images or packages.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Registry</dt><dd>Service that stores and distributes images.</dd><dt>Digest</dt><dd>Content identifier for an image manifest or index.</dd><dt>Promotion</dt><dd>Moving an approved build to a later environment.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you trace a production image back to source?</h3><blockquote>I’d record its digest with the commit and CI run at build time.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>Why keep a previous digest?</dt><dd>It identifies an earlier build even after release tags have moved.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which build passed staging?</p><button class="opt">B</button><button class="opt" data-right>A</button><button class="opt">Both</button><div class="why">The tag moved after the staging test.</div></div>
+<div class="q"><p>2. What might change while the tag stays stable?</p><button class="opt">An existing commit’s contents</button><button class="opt">A recorded digest’s characters</button><button class="opt" data-right>Referenced image</button><div class="why">A registry tag can move to a different manifest.</div></div>
+<div class="q"><p>3. Which term fits this description? Service that stores and distributes images.</p><button class="opt">Promotion</button><button class="opt">Digest</button><button class="opt" data-right>Registry</button><div class="why">Registry — Service that stores and distributes images.</div></div>
+<div class="q"><p>4. Which term fits this description? Content identifier for an image manifest or index.</p><button class="opt" data-right>Digest</button><button class="opt">Registry</button><button class="opt">Promotion</button><div class="why">Digest — Content identifier for an image manifest or index.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Make a release record with a commit, image digest, test result and previous good digest. Demonstrate which field production should use after the tag changes.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Deploy the approved digest A. Keep the previous good digest for rollback and check the running image reference after deployment.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://docs.docker.com/dhi/core-concepts/digests/">docs.docker.com – Image registries, tags and digests</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-13-jenkins-pipelines-as-code.html">← Day 13: Jenkins pipelines as code</a>
+      <a href="day-15-continuous-delivery-and-deployment-gates.html">Day 15: Continuous delivery and deployment gates →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 5: HTTP checks and troubleshooting · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-05-http-checks-and-troubleshooting">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 1 · Day 5</p>
+      <h1>HTTP checks and troubleshooting</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Foundations</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A useful smoke test makes a small request and checks an observable result. Distinguish a failed connection from an application that responded with an error.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Connect to port → Send HTTP request → Inspect status → Verify response body">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Connect to port</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Send HTTP request</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Inspect status</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Verify response body</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>curl -i http://127.0.0.1:8000/health
+curl -i http://127.0.0.1:8000/missing
+curl -fsS http://127.0.0.1:8000/</code></pre><p>With the lab running, the first request returns 200 and the second returns 404. Both reached an HTTP server. Stop the lab and repeat. A refused connection gives no HTTP status. The -f flag makes curl fail for common HTTP errors.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>An uptime check passes on the wrong version.</strong> Assert a release-specific response as well as the status.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>A 200 from the wrong release can still hide a bad deployment.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>Listener</dt><dd>A process waiting for connections on an address and port.</dd><dt>HTTP status</dt><dd>Number describing the outcome of an HTTP request.</dd><dt>Smoke test</dt><dd>A quick check of essential behaviour.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How do you separate network and app failures?</h3><blockquote>I’d check whether I received an HTTP response. Then I’d compare its status and body with the expected route.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>What can a health endpoint miss?</dt><dd>A healthy HTTP handler can still return stale or incorrect application data.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. Which observation proves an HTTP server replied?</p><button class="opt" data-right>404 response</button><button class="opt">Name resolution failure</button><button class="opt">Connection refused</button><div class="why">Even a missing route can produce an HTTP response.</div></div>
+<div class="q"><p>2. Which route returns ok?</p><button class="opt">/</button><button class="opt">/missing</button><button class="opt" data-right>/health</button><div class="why">The health route is independent of the greeting.</div></div>
+<div class="q"><p>3. Which term fits this description? A process waiting for connections on an address and port.</p><button class="opt">Smoke test</button><button class="opt" data-right>Listener</button><button class="opt">HTTP status</button><div class="why">Listener — A process waiting for connections on an address and port.</div></div>
+<div class="q"><p>4. Which term fits this description? Number describing the outcome of an HTTP request.</p><button class="opt" data-right>HTTP status</button><button class="opt">Listener</button><button class="opt">Smoke test</button><div class="why">HTTP status — Number describing the outcome of an HTTP request.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Start the lab. Compare /health, / and /missing. Repeat with the server stopped. Record whether each got a status and which content you would check after release.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Expect 200 with ok, 200 with the configured message and 404 for the unknown path. After shutdown expect a connection failure if the port is unused.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://curl.se/docs/manpage.html">curl.se – HTTP checks and troubleshooting</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-04-processes-and-environment-variables.html">← Day 4: Processes and environment variables</a>
+      <a href="day-06-docker-images-and-containers.html">Day 6: Docker images and containers →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

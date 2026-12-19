@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mahyad Mirzabagheri">
+  <title>Day 18: ConfigMaps and application settings · DevOps Learning</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-slug="day-18-configmaps-and-application-settings">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../">DevOps <span>Learning</span></a>
+      <a class="toplink" href="../">All lessons</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="lesson-head">
+      <p class="kicker">Week 4 · Day 18</p>
+      <h1>ConfigMaps and application settings</h1>
+      <div class="meta"><span class="badge">15 min practice</span><span class="badge">Kubernetes</span><span class="badge">DevOps</span></div>
+    </section>
+
+    <section class="card tldr">
+      <h2>In one minute</h2>
+      <p>A ConfigMap separates non-sensitive settings from the image. A process reading a value from the environment receives it when the container starts.</p>
+    </section>
+
+    <section class="card diagram">
+      <h2>The picture</h2>
+      <svg viewBox="0 0 360 318" role="img" aria-label="Create settings → Reference a key → Start container → Read MESSAGE">
+<rect x="10" y="5" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="34" r="15" fill="#0f7b6c"/><text x="38" y="39" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">1</text><text x="64" y="39" fill="#1b2333" font-size="16" font-weight="700">Create settings</text>
+<path d="M180 65v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="89" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="118" r="15" fill="#0f7b6c"/><text x="38" y="123" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2</text><text x="64" y="123" fill="#1b2333" font-size="16" font-weight="700">Reference a key</text>
+<path d="M180 149v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="173" width="340" height="58" rx="12" fill="#e2f4f1" stroke="#0f7b6c"/><circle cx="38" cy="202" r="15" fill="#0f7b6c"/><text x="38" y="207" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">3</text><text x="64" y="207" fill="#1b2333" font-size="16" font-weight="700">Start container</text>
+<path d="M180 233v19m-6 -6l6 6 6 -6" fill="none" stroke="#8a94a6" stroke-width="2"/><rect x="10" y="257" width="340" height="58" rx="12" fill="#e3f4ea" stroke="#1f8a4c"/><circle cx="38" cy="286" r="15" fill="#1f8a4c"/><text x="38" y="291" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">4</text><text x="64" y="291" fill="#1b2333" font-size="16" font-weight="700">Read MESSAGE</text>
+</svg>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <pre><code>env:
+  - name: MESSAGE
+    valueFrom:
+      configMapKeyRef:
+        name: status-settings
+        key: message</code></pre><p>A change from hello to preview in the ConfigMap leaves existing environment variables untouched. Start replacement Pods in a controlled rollout and check each response. Mounted files have different update behaviour and the app must still reread them.</p>
+    </section>
+
+    <section class="card">
+      <h2>Real tasks in a junior role</h2>
+      <p><strong>Customers see mixed messages.</strong> Check which Pods started before the configuration update.</p>
+    </section>
+
+    <section class="card mistakes">
+      <h2>Common mistakes</h2>
+      <p>Storing credentials in a ConfigMap treats private data like ordinary configuration.</p>
+    </section>
+
+    <section class="card">
+      <h2>Key terms</h2>
+      <dl class="terms"><dt>ConfigMap</dt><dd>Object containing non-confidential configuration.</dd><dt>Environment injection</dt><dd>Supplying a setting to a process at startup.</dd><dt>Rolling update</dt><dd>Gradual replacement of Pods with a new template.</dd></dl>
+    </section>
+
+    <section class="card say">
+      <h2>Say this in an interview</h2>
+      <h3>How would you release a setting consistently?</h3><blockquote>I’d version the configuration with the release, roll the Pods and confirm the effective value on each replica.</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>Likely interview questions</h2>
+      <dl class="iq"><dt>How can mounted configuration differ from an environment variable?</dt><dd>A mounted file may update eventually. The application still needs to notice and reload it.</dd></dl>
+    </section>
+
+    <section class="card">
+      <h2>Quick quiz</h2>
+      <div class="q"><p>1. When does a replacement Pod receive the new environment value?</p><button class="opt">After a browser refresh</button><button class="opt">When a Service is renamed</button><button class="opt" data-right>At container startup</button><div class="why">The environment is assembled as the container starts.</div></div>
+<div class="q"><p>2. Where should a password go?</p><button class="opt" data-right>An appropriate secret store</button><button class="opt">A ConfigMap</button><button class="opt">A public image label</button><div class="why">Use a system intended for confidential values.</div></div>
+<div class="q"><p>3. Which term fits this description? Object containing non-confidential configuration.</p><button class="opt">Rolling update</button><button class="opt">Environment injection</button><button class="opt" data-right>ConfigMap</button><div class="why">ConfigMap — Object containing non-confidential configuration.</div></div>
+<div class="q"><p>4. Which term fits this description? Supplying a setting to a process at startup.</p><button class="opt">ConfigMap</button><button class="opt">Rolling update</button><button class="opt" data-right>Environment injection</button><div class="why">Environment injection — Supplying a setting to a process at startup.</div></div>
+
+    </section>
+
+    <section class="card lab">
+      <h2>Hands-on at home (15 min)</h2>
+      <p>Draw two existing Pods with hello. Change the value to preview and replace one Pod at a time. List possible responses after each step.</p><p><a href="https://github.com/Mahyadmi/devops-learning/tree/main/lab">Open the practice lab ↗</a></p><details><summary>Check your answer</summary><p>Initially both say hello. During replacement users may see both values. After both replacements the response is preview.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul><li><a href="https://kubernetes.io/docs/concepts/configuration/configmap/">kubernetes.io – ConfigMaps and application settings</a></li></ul>
+    </section>
+
+    <div class="donebar"><button class="btn" id="done-btn">Mark this lesson as done</button></div>
+    <nav class="lesson-nav">
+      <a href="day-17-kubernetes-services-and-selectors.html">← Day 17: Kubernetes Services and selectors</a>
+      <a href="day-19-startup-readiness-and-liveness-probes.html">Day 19: Startup, readiness and liveness probes →</a>
+    </nav>
+  </main>
+  <footer>DevOps Learning · Mahyad Mirzabagheri</footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
